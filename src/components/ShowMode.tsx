@@ -19,8 +19,8 @@ export const ShowMode = ({ dateRanges, currentPath }: Props) => {
             .map(
               ([from, to]) =>
                 `${formatDatetime(from) || 'the very beginning'} - ${
-                  formatDatetime(to) || 'now'
-                }`
+                  formatDatetime(to) || 'no limit'
+                }`,
             )
             .join(', ')}
         </div>
@@ -31,13 +31,18 @@ export const ShowMode = ({ dateRanges, currentPath }: Props) => {
   let dateRangesLink = '';
 
   if (!currentPath) {
-    const threeMonthsAgoDate = new Date();
-    threeMonthsAgoDate.setMonth(threeMonthsAgoDate.getMonth() - 3);
+    const formatDate = (date: Date): string =>
+      date.toISOString().slice(0, 10).replaceAll('-', '');
 
-    dateRangesLink = threeMonthsAgoDate
-      .toISOString()
-      .replaceAll('-', '')
-      .slice(0, 8);
+    const now = new Date();
+
+    const tomorrow = new Date(now);
+    tomorrow.setDate(tomorrow.getDate() + 1);
+
+    const threeMonthsAgo = new Date(tomorrow);
+    threeMonthsAgo.setMonth(threeMonthsAgo.getMonth() - 3);
+
+    dateRangesLink = `${formatDate(threeMonthsAgo)}-${formatDate(tomorrow)}`;
   }
 
   return (
