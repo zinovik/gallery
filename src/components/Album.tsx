@@ -69,6 +69,7 @@ export const Album = ({
                   currentPath={currentPath}
                   isAlbumTitle
                   align={'left'}
+                  defaultByDate={album.defaultByDate}
                 />
               </Title>
             </>

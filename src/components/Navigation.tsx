@@ -2,12 +2,14 @@ import { Link } from 'react-router-dom';
 import { getLinks } from '../services/utils';
 import { selectAllAlbums } from '../app/stateSlices/allAlbumsAndFilesSlice';
 import { useAppSelector } from '../app/hooks';
+import { PARAMETER_DATE_RANGES } from '../constants';
 
 interface Props {
   albumPath?: string;
   currentPath?: string;
   isAlbumTitle?: boolean;
   align?: 'left';
+  defaultByDate?: boolean;
 }
 
 export const Navigation = ({
@@ -15,6 +17,7 @@ export const Navigation = ({
   currentPath,
   isAlbumTitle,
   align,
+  defaultByDate,
 }: Props) => {
   const allAlbums = useAppSelector(selectAllAlbums);
 
@@ -30,7 +33,11 @@ export const Navigation = ({
       {links.map((link, index) => (
         <span key={link.url}>
           {index > 0 && ' | '}
-          <Link to={link.url}>{link.text}</Link>
+          <Link
+            to={`${link.url}${defaultByDate ? `?${PARAMETER_DATE_RANGES}=` : ''}`}
+          >
+            {link.text}
+          </Link>
         </span>
       ))}
     </nav>

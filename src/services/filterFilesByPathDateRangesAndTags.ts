@@ -48,7 +48,7 @@ export const filterFilesByPathDateRangesAndTags = ({
       return false;
     }
 
-    if (tags && !tags.some((tag) => file.tags?.includes(tag))) {
+    if (tags && !tags.every((tag) => file.tags?.includes(tag))) {
       return false;
     }
 
