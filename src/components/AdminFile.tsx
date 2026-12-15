@@ -155,7 +155,6 @@ export const AdminFile = ({ file }: Props) => {
         resolvedAccesses={file.resolved?.accesses}
         accesses={file.accesses}
       />
-      {file.tags ? ` [${file.tags.join(',')}]` : ''}
     </>
   );
 };

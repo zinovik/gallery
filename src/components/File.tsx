@@ -77,7 +77,7 @@ export const File = ({ file, isCurrent }: Props) => {
           </div>
         </LazyLoad>
 
-        <FileDescription description={descriptionWithDatetime} />
+        <FileDescription description={descriptionWithDatetime} tags={file.tags} />
       </div>
     </>
   );

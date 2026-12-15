@@ -1,8 +1,9 @@
 interface Props {
   description: string;
+  tags?: string[];
 }
 
-export const FileDescription = ({ description }: Props) => (
+export const FileDescription = ({ description, tags }: Props) => (
   <p
     style={{
       color: 'darkgray',
@@ -11,6 +12,6 @@ export const FileDescription = ({ description }: Props) => (
       textAlign: 'center',
     }}
   >
-    {description}
+    {description} {tags?.map((tag) => `#${tag}`).join(' ')}
   </p>
 );
