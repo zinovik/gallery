@@ -36,10 +36,10 @@ export const ShowMode = ({ dateRanges, currentPath }: Props) => {
 
     const now = new Date();
 
-    const threeMonthsAgo = new Date(now);
-    threeMonthsAgo.setMonth(threeMonthsAgo.getMonth() - 3);
+    const twoMonthsAgo = new Date(now);
+    twoMonthsAgo.setMonth(twoMonthsAgo.getMonth() - 2);
 
-    dateRangesLink = `${formatDate(threeMonthsAgo)}-${formatDate(now)}`;
+    dateRangesLink = `${formatDate(twoMonthsAgo)}-${formatDate(now)}`;
   }
 
   return (
