@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import type { AlbumInterface } from '../types';
-import { getLink } from '../services/utils';
+import { getDefaultByDateStartDate, getLink } from '../services/utils';
 import { useAppSelector } from '../app/hooks';
 import { selectIsEditModeEnabled } from '../app/stateSlices/allAlbumsAndFilesSlice';
 import { AdminAccesses } from '../components/AdminAccesses';
@@ -27,7 +27,10 @@ export const HomePage = ({ albums }: Props) => {
           <div key={path}>
             <h2>
               <Link
-                to={getLink(path, defaultByDate ? [] : undefined)}
+                to={getLink(
+                  path,
+                  defaultByDate ? [[getDefaultByDateStartDate()]] : undefined,
+                )}
               >{`${title ?? resolved?.title ?? 'NOT RESOLVED'} ${
                 typeof filesAmount === 'number' ? ` (${filesAmount})` : ''
               }`}</Link>

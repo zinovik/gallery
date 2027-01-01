@@ -1,6 +1,10 @@
 import { Link } from 'react-router-dom';
-import { formatDatetime } from '../services/utils';
-import { PARAMETER_DATE_RANGES } from '../constants';
+import {
+  formatDate,
+  formatDatetime,
+  getDefaultByDateStartDate,
+} from '../services/utils';
+import { PARAMETER_DATE_RANGES, PARAMETER_TAGS } from '../constants';
 
 interface Props {
   dateRanges: string[][] | undefined;
@@ -9,11 +13,15 @@ interface Props {
 
 export const ShowMode = ({ dateRanges, currentPath }: Props) => {
   if (dateRanges) {
+    const params = new URLSearchParams(window.location.search);
+    const tags = params.get(PARAMETER_TAGS)?.split(',');
+
     return (
       <>
         <div>
           <Link to={'?'}>by albums</Link> | by date
         </div>
+
         <div style={{ color: 'darkgray' }}>
           {dateRanges
             .map(
@@ -23,24 +31,23 @@ export const ShowMode = ({ dateRanges, currentPath }: Props) => {
                 }`,
             )
             .join(', ')}
+
+          {currentPath && dateRanges.some(([from, to]) => from || to) && (
+            <Link
+              to={`?${PARAMETER_DATE_RANGES}=${tags ? `&${PARAMETER_TAGS}=${tags.join(',')}` : ''}`}
+            >
+              {' '}
+              ALL
+            </Link>
+          )}
         </div>
       </>
     );
   }
 
-  let dateRangesLink = '';
-
-  if (!currentPath) {
-    const formatDate = (date: Date): string =>
-      date.toISOString().slice(0, 10).replaceAll('-', '');
-
-    const now = new Date();
-
-    const twoMonthsAgo = new Date(now);
-    twoMonthsAgo.setMonth(twoMonthsAgo.getMonth() - 2);
-
-    dateRangesLink = `${formatDate(twoMonthsAgo)}-${formatDate(now)}`;
-  }
+  const dateRangesLink = currentPath
+    ? ''
+    : `${getDefaultByDateStartDate(2)}-${formatDate(new Date())}`;
 
   return (
     <div>

@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { getLinks } from '../services/utils';
+import { getDefaultByDateStartDate, getLinks } from '../services/utils';
 import { selectAllAlbums } from '../app/stateSlices/allAlbumsAndFilesSlice';
 import { useAppSelector } from '../app/hooks';
 import { PARAMETER_DATE_RANGES } from '../constants';
@@ -34,7 +34,7 @@ export const Navigation = ({
         <span key={link.url}>
           {index > 0 && ' | '}
           <Link
-            to={`${link.url}${defaultByDate ? `?${PARAMETER_DATE_RANGES}=` : ''}`}
+            to={`${link.url}${defaultByDate ? `?${PARAMETER_DATE_RANGES}=${getDefaultByDateStartDate()}` : ''}`}
           >
             {link.text}
           </Link>

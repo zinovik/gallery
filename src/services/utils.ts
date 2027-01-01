@@ -117,6 +117,18 @@ export const getLinks = ({
   ];
 };
 
+export const formatDate = (date: Date): string =>
+  date.toISOString().slice(0, 10).replaceAll('-', '');
+
+export const getDefaultByDateStartDate = (monthAgo: number = 6): string => {
+  const now = new Date();
+
+  const xMonthsAgo = new Date(now);
+  xMonthsAgo.setMonth(xMonthsAgo.getMonth() - monthAgo);
+
+  return formatDate(xMonthsAgo);
+};
+
 export const formatDatetime = (datetime?: string): string => {
   if (!datetime) return '';
 

@@ -190,9 +190,12 @@ export const MainRouter = () => {
             <>
               <Navigation />
               <main style={{ padding: '1rem' }}>
-                No albums or photos are available (or you don't have access to
-                them). Please try logging in or adjusting the album path (or
-                dates/tags).
+                No albums or photos are available. Possible reasons include:
+                <p>- You are not logged in</p>
+                <p>- You do not have permission to access them</p>
+                <p>- No photos are available for the selected dates</p>
+                <p>- No photos match the selected tags</p>
+                <p>- Wrong url</p>
               </main>
             </>
           )}
